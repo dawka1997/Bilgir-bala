@@ -1,0 +1,47 @@
+name: Build Offline Android APK (Bilgir Bala)
+
+on:
+  push:
+    branches: [ "main", "master" ]
+  workflow_dispatch:
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 1. Loyiha kodini yuklab olish
+        uses: actions/checkout@v4
+
+      - name: 2. Node.js 20 o'rnatish
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: 3. Java JDK 17 o'rnatish (Capacitor 6 uchun)
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: 4. Android SDK sozlash
+        uses: android-actions/setup-android@v3
+
+      - name: 5. Capacitor va Android loyihani yaratish
+        run: |
+          npm install
+          npx cap add android
+          npx --yes @capacitor/assets generate --android --iconBackgroundColor '#1368CE' --splashBackgroundColor '#1368CE' || true
+          npx cap sync android
+
+      - name: 6. Offline APK faylni yig'ish (Gradle)
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug
+          cp app/build/outputs/apk/debug/app-debug.apk ../Bilgir-Bala-2-klass.apk
+
+      - name: 7. Tayyor Bilgir-Bala-2-klass.apk faylni chiqarish
+        uses: actions/upload-artifact@v4
+        with:
+          name: Bilgir-Bala-2-klass-Offline-APK
+          path: Bilgir-Bala-2-klass.apk
