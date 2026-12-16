@@ -1,0 +1,56 @@
+{
+  "id": "/index.html",
+  "name": "Bilgir Bala — 2-klass Oqıw sawatlılığı",
+  "short_name": "Bilgir Bala",
+  "description": "2-klass Oqıw sawatlılığı sabaqlıǵı tiykarında qaraqalpaq tilindegi elektron kitap hám interaktiv oyınlar qosımtası.",
+  "lang": "kaa",
+  "dir": "ltr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#1368CE",
+  "theme_color": "#1368CE",
+  "categories": [
+    "education",
+    "kids",
+    "games",
+    "books"
+  ],
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "icons/screenshot-mobile.png",
+      "sizes": "540x960",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Bilgir Bala Sabaqlar hám Kitap"
+    },
+    {
+      "src": "icons/screenshot-wide.png",
+      "sizes": "1280x720",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "Bilgir Bala Klass oyınları"
+    }
+  ]
+}

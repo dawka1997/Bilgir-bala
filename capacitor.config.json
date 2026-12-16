@@ -1,0 +1,9 @@
+{
+  "appId": "uz.bilgirbala.oqiw2",
+  "appName": "Bilgir Bala",
+  "webDir": "www",
+  "bundledWebRuntime": false,
+  "server": {
+    "androidScheme": "https"
+  }
+}

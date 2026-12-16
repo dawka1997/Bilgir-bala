@@ -1,0 +1,11 @@
+JONLI QORAQALPOQ DIKTOR OVOZINI QO'SHISH YO'RIQNOMASI
+======================================================
+Ilova hozirning o'zida Karaoke (gapma-gap sariq rangda yoritib o'qish) va Web Speech ovoz sintezatori bilan ishlaydi.
+Agar professional diktor o'qigan MP3 audiolarni qo'shmoqchi bo'lsangiz, audio fayllarni shu papkaga (`www/audio/`) quyidagi nomlar bilan joylang:
+
+lesson_1.mp3   -> 1-sabaq: Ǵárezsiz Ózbekstan
+lesson_2.mp3   -> 2-sabaq: Ózbekstan – jánnet mákan
+...
+lesson_24.mp3  -> 24-sabaq: Qawın
+
+Ilova avtomatik ravishda MP3 fayl borligini aniqlaydi va darsda "Dawıslap oqıw" bosilganda jonli diktor ovozini qo'yib beradi!

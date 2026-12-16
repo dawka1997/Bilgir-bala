@@ -1,0 +1,19 @@
+{
+  "name": "bilgir-bala-mobile",
+  "version": "2.0.0",
+  "description": "Bilgir Bala — 2-klass Oqıw sawatlılığı (Qaraqalpaq tilindegi mobil qosımta)",
+  "scripts": {
+    "android:init": "npx cap add android && npx cap sync android",
+    "android:sync": "npx cap sync android",
+    "android:open": "npx cap open android"
+  },
+  "dependencies": {
+    "@capacitor/android": "^6.1.2",
+    "@capacitor/app": "^6.0.1",
+    "@capacitor/core": "^6.1.2",
+    "@capacitor/status-bar": "^6.0.1"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.1.2"
+  }
+}
