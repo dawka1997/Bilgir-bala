@@ -17,27 +17,52 @@ jobs:
         with:
           node-version: '20'
 
-      - name: 3. Java JDK 17 o'rnatish (Capacitor 6 uchun)
+      - name: 3. Java JDK 17 o'rnatish
         uses: actions/setup-java@v4
         with:
           distribution: 'temurin'
           java-version: '17'
 
-      - name: 4. Android SDK sozlash
-        uses: android-actions/setup-android@v3
+      - name: 4. Android SDK sozlash (v4)
+        uses: android-actions/setup-android@v4
 
-      - name: 5. Capacitor va Android loyihani yaratish
+      - name: 5. Fayllarni tayyorlash va Android loyiha yaratish
         run: |
+          if [ ! -f "www/index.html" ]; then
+            ZIP_FILE=$(find . -maxdepth 2 -name "*.zip" | head -n 1)
+            if [ -n "$ZIP_FILE" ]; then
+              unzip -o "$ZIP_FILE" -d _tmp_unzip
+            fi
+            FOUND_WWW=$(find . -maxdepth 4 -path "*/www/index.html" | head -n 1)
+            if [ -n "$FOUND_WWW" ]; then
+              SUB_DIR=$(dirname "$(dirname "$FOUND_WWW")")
+              cp -rf "$SUB_DIR"/. .
+            fi
+            rm -rf _tmp_unzip
+          fi
+          if [ ! -f "www/index.html" ]; then
+            echo "DIQQAT: www papkasi topilmadi! Code -> Add file -> Upload files orqali bilgir-bala-github-apk.zip faylini yuklang."
+            exit 1
+          fi
+          node -e 'const fs=require("fs"); fs.writeFileSync("capacitor.config.json", JSON.stringify({appId:"uz.bilgirbala.oqiw2",appName:"Bilgir Bala",webDir:"www",server:{androidScheme:"https"}},null,2));'
+          if [ ! -f "package.json" ]; then
+            node -e 'const fs=require("fs"); fs.writeFileSync("package.json", JSON.stringify({name:"bilgir-bala-mobile",version:"2.0.0",dependencies:{"@capacitor/android":"^6.1.2","@capacitor/app":"^6.0.1","@capacitor/core":"^6.1.2","@capacitor/status-bar":"^6.0.1"},devDependencies:{"@capacitor/cli":"^6.1.2"}},null,2));'
+          fi
+          rm -rf android
           npm install
           npx cap add android
-          npx --yes @capacitor/assets generate --android --iconBackgroundColor '#1368CE' --splashBackgroundColor '#1368CE' || true
+          if [ -f "assets/logo.png" ]; then
+            npx --yes @capacitor/assets@3.0.5 generate --android --iconBackgroundColor '#1368CE' --splashBackgroundColor '#1368CE' || true
+          fi
           npx cap sync android
 
       - name: 6. Offline APK faylni yig'ish (Gradle)
         working-directory: android
         run: |
+          SDK_PATH="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          echo "sdk.dir=${SDK_PATH}" > local.properties
           chmod +x gradlew
-          ./gradlew assembleDebug
+          ./gradlew assembleDebug --no-daemon
           cp app/build/outputs/apk/debug/app-debug.apk ../Bilgir-Bala-2-klass.apk
 
       - name: 7. Tayyor Bilgir-Bala-2-klass.apk faylni chiqarish
