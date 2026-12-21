@@ -2302,7 +2302,7 @@ window.BOOK_DATA = {
       "icon": "🐎",
       "name": "Qanatlı Tulpar",
       "price": 90,
-      "desc": "Jeńimpaz shابandoz nıshanı"
+      "desc": "Jeńimpaz shabandoz nıshanı"
     },
     {
       "id": "qumay",
