@@ -1461,18 +1461,24 @@
             </div>
           </div>`;
       } else {
-        const bLeft = 4 + (blueStep / 6) * 78;
-        const rLeft = 4 + (redStep / 6) * 78;
+        const bLeft = 2 + (blueStep / 6) * 80;
+        const rLeft = 2 + (redStep / 6) * 80;
         visualHtml = `
           <div class="arena-track">
-            <div style="font-weight:900; font-size:0.85rem; margin-bottom:6px; text-align:center;">🏇 Qara úy marrasına shekem 6 durıs juwap!</div>
+            <div style="font-weight:900; font-size:0.85rem; margin-bottom:8px; text-align:center;">🏇 Qara úy marrasına shekem 6 durıs juwap!</div>
+            <div class="race-row-label" style="color:#1E88E5;">
+              <span>🐎 Tulparlar</span>
+              <span>${blueStep} / 6</span>
+            </div>
             <div class="race-lane">
-              <span style="font-weight:800; font-size:0.78rem; color:#1E88E5;">Tulparlar (${blueStep}/6)</span>
               <span class="horse-runner" style="left:${bLeft}%;">🐎</span>
               <span class="finish-yurt">⛺</span>
             </div>
+            <div class="race-row-label" style="color:#E65100;">
+              <span>🦅 Suńqarlar</span>
+              <span>${redStep} / 6</span>
+            </div>
             <div class="race-lane">
-              <span style="font-weight:800; font-size:0.78rem; color:#E65100;">Suńqarlar (${redStep}/6)</span>
               <span class="horse-runner" style="left:${rLeft}%;">🏇</span>
               <span class="finish-yurt">⛺</span>
             </div>
